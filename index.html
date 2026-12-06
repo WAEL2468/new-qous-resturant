@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكل قوص | منصة طلبات مطاعم مركز قوص - قنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface-2: #1f2433;
+      --border: #2c3347;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: 0.2s ease;
+    }
+
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 23, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(31, 36, 51, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Filters & Search */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Restaurants Grid */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .rest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rest-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .rest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .rest-emoji {
+      font-size: 2rem;
+      background: var(--surface-2);
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-open {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-closed {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .rest-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Menu Items */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dish-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .dish-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dish-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    /* Drawer / Cart */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      height: 100%;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-weight: 800;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .summary-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .size-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .size-option.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .order-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      z-index: 90;
+      opacity: 0;
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span>🍽️ أكل قوص</span>
+        <span class="brand-badge" id="areaBadge">مركز قوص - قنا</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openTrackModal()">📦 تتبع طلب</button>
+        <button class="btn btn-ghost btn-sm" onclick="openStaffModal('driver')">🛵 السائقين</button>
+        <button class="btn btn-ghost btn-sm" onclick="openStaffModal('admin')">⚙️ الإدارة</button>
+        <button class="btn btn-primary btn-sm" onclick="toggleCart(true)">
+          🛒 السلة (<span id="cartCount">0</span>) • <span id="cartTotalHdr">0</span> ج.م
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>اطلب أكلتك من مطاعم قوص في ثوانٍ</h1>
+          <p>
+            اختار مطعمك، حدد الحجم المناسب، فعّل كود الخصم، واطلب توصيل لحد باب البيت أو استلام من المطعم مع إرسال الطلب عبر واتساب أو تتبعه مباشرة.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a href="#restsSection" class="btn btn-primary">تصفح المطاعم</a>
+            <button class="btn btn-ghost" onclick="toggleCart(true)">فتح السلة</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="statRests">0</div>
+            <div class="stat-lbl">مطعم في قوص</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statBaseFee">15 ج.م</div>
+            <div class="stat-lbl">بداية التوصيل</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statFreeShip">500 ج.م</div>
+            <div class="stat-lbl">توصيل مجاني من</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث عن مطعم أو صنف (كريب، بيتزا، كفتة، فول...)" oninput="renderAll()" />
+      </div>
+      <select id="statusFilter" style="max-width:170px" onchange="renderAll()">
+        <option value="all">كل المطاعم</option>
+        <option value="open">المفتوحة الآن</option>
+      </select>
+    </div>
+
+    <div class="cats" id="catsBar"></div>
+
+    <div id="restsSection">
+      <div class="section-title">
+        <span>مطاعم مركز قوص</span>
+        <span style="font-size:0.85rem;color:var(--muted)" id="activeRestLabel"></span>
+      </div>
+      <div class="rests-grid" id="restsGrid"></div>
+    </div>
+
+    <div id="menuSection">
+      <div class="section-title">
+        <span id="menuTitle">قائمة الأصناف</span>
+        <span style="font-size:0.85rem;color:var(--muted)" id="menuMeta"></span>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      منصة أكل قوص • خدمة طلبات المطاعم داخل مركز قوص ومحافظة قنا
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this)toggleCart(false)">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h3>🛒 سلة الطلبات</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn btn-ghost btn-sm" onclick="clearCart()">إفراغ</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleCart(false)">✕</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div id="cartItems"></div>
+
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px">طريقة الاستلام</label>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active" id="modeDelivery" onclick="setOrderMode('delivery')">🛵 توصيل منزلي</button>
+            <button type="button" class="mode-btn" id="modePickup" onclick="setOrderMode('pickup')">🏪 استلام من المطعم</button>
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:6px">كود الخصم</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="promoInput" placeholder="مثال: QOUS10 أو LAZIZ15" />
+            <button type="button" class="btn btn-ghost btn-sm" onclick="applyPromo()">تطبيق</button>
+          </div>
+          <div id="promoMsg" style="font-size:0.8rem;margin-top:4px;color:var(--green)"></div>
+        </div>
+
+        <div style="display:grid;gap:10px">
+          <input type="text" id="custName" placeholder="الاسم بالكامل *" />
+          <input type="tel" id="custPhone" placeholder="رقم الموبايل / واتساب *" />
+          <input type="text" id="custAddr" placeholder="العنوان في قوص (الشارع / العلامة المميزة) *" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>المجموع الفرعي</span><span id="sumSub">0 ج.م</span></div>
+          <div class="summary-row"><span>الخصم</span><span id="sumDisc">0 ج.م</span></div>
+          <div class="summary-row"><span>رسوم التوصيل</span><span id="sumFee">0 ج.م</span></div>
+          <div class="summary-row"><span>الوقت التقديري</span><span id="sumEta">—</span></div>
+          <div class="summary-row summary-total"><span>الإجمالي</span><span id="sumTotal">0 ج.م</span></div>
+        </div>
+
+        <div style="display:grid;gap:8px">
+          <button type="button" class="btn btn-primary" onclick="submitOrder(false)">✅ تأكيد الطلب وحفظه</button>
+          <button type="button" class="btn btn-whatsapp" onclick="submitOrder(true)">📲 تأكيد وإرسال عبر واتساب</button>
+        </div>
+        <div id="lastOrderBox"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Size Selection Modal -->
+  <div class="modal-backdrop" id="sizeModal" onclick="if(event.target===this)closeModal('sizeModal')">
+    <div class="modal" style="max-width:440px">
+      <div class="modal-head">
+        <h3 id="sizeDishTitle">اختر الحجم</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('sizeModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="sizeOptions" style="display:grid;gap:8px"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+          <span style="font-weight:700">الكمية</span>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+            <span id="modalQty" style="min-width:24px;text-align:center;font-weight:800">1</span>
+            <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="confirmAddSize()">
+          إضافة للسلة • <span id="modalPricePreview">0</span> ج.م
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-backdrop" id="trackModal" onclick="if(event.target===this)closeModal('trackModal')">
+    <div class="modal" style="max-width:460px">
+      <div class="modal-head">
+        <h3>📦 تتبع حالة الطلب</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('trackModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px">
+          <input type="text" id="trackCodeInput" placeholder="أدخل كود التتبع..." />
+          <button type="button" class="btn btn-primary" onclick="trackOrder()">بحث</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff / Admin Modal -->
+  <div class="modal-backdrop" id="staffModal" onclick="if(event.target===this)closeModal('staffModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="staffModalTitle">لوحة العمل</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('staffModal')">✕</button>
+      </div>
+      <div class="modal-body" id="staffBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CAT_LABELS = {
+      all: "الكل",
+      burger: "برجر",
+      pizza: "بيتزا",
+      crepe: "كريب",
+      shawarma: "حواوشي / شاورما",
+      chicken: "بروست / فراخ",
+      fries: "بطاطس",
+      drink: "مشروبات",
+      salad: "سلطات",
+      pasta: "مكرونات",
+      dessert: "حلويات",
+      egg: "فطار / بيض",
+      pie: "فطير",
+      kofta: "كفتة / مشويات",
+      x: "أخرى"
+    };
+
+    const STATUS_LABELS = {
+      new: "جديد / بانتظار السائق",
+      taken: "جاري التوصيل",
+      done: "تم التسليم"
+    };
+
+    let STATE = {
+      area: "مركز قوص - محافظة قنا",
+      whatsapp: "",
+      promos: {},
+      cfg: { base: 15, perKm: 4, min: 20, free: 500, share: 80, minPerKm: 3 },
+      rests: [],
+      drivers: []
+    };
+
+    let selectedRestId = null;
+    let selectedCat = "all";
+    let cart = []; // { restId, restName, itemIndex, sizeIndex, name, sizeLabel, price, q }
+    let orderMode = "delivery";
+    let appliedPromo = "";
+    let pendingDish = null;
+    let pendingSizeIdx = 0;
+    let pendingQty = 1;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartBackdrop").classList.toggle("open", open);
+      if (open) renderCart();
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("/api/data");
+        const data = await res.json();
+        STATE = { ...STATE, ...data };
+        document.getElementById("areaBadge").textContent = STATE.area || "مركز قوص - قنا";
+        document.getElementById("statRests").textContent = STATE.rests.length;
+        document.getElementById("statBaseFee").textContent = `${STATE.cfg.base} ج.م`;
+        document.getElementById("statFreeShip").textContent = STATE.cfg.free ? `${STATE.cfg.free} ج.م` : "غير متاح";
+        if (!selectedRestId && STATE.rests.length) {
+          selectedRestId = STATE.rests[0].id;
+        }
+        renderCats();
+        renderAll();
+      } catch (e) {
+        toast("تعذر تحميل بيانات المطاعم");
+      }
+    }
+
+    function renderCats() {
+      const types = new Set(["all"]);
+      STATE.rests.forEach((r) => (r.items || []).forEach((it) => types.add(it.type || "x")));
+      const bar = document.getElementById("catsBar");
+      bar.innerHTML = [...types].map((t) => `
+        <button type="button" class="chip ${selectedCat === t ? "active" : ""}" onclick="selectCat('${t}')">
+          ${CAT_LABELS[t] || t}
+        </button>
+      `).join("");
+    }
+
+    function selectCat(cat) {
+      selectedCat = cat;
+      renderCats();
+      renderAll();
+    }
+
+    function selectRest(id) {
+      selectedRestId = id;
+      renderAll();
+      document.getElementById("menuSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderAll() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+
+      const filteredRests = STATE.rests.filter((r) => {
+        if (st === "open" && r.open === false) return false;
+        const matchRest = !q || r.n.toLowerCase().includes(q) || (r.zone || "").toLowerCase().includes(q);
+        const matchItem = (r.items || []).some((it) => {
+          const catOk = selectedCat === "all" || (it.type || "x") === selectedCat;
+          const qOk = !q || it.name.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        return matchRest || matchItem;
+      });
+
+      const restsGrid = document.getElementById("restsGrid");
+      if (!filteredRests.length) {
+        restsGrid.innerHTML = `<div style="color:var(--muted)">لا توجد مطاعم مطابقة للبحث الحالي.</div>`;
+      } else {
+        restsGrid.innerHTML = filteredRests.map((r) => {
+          const isOpen = r.open !== false;
+          const active = r.id === selectedRestId;
+          return `
+            <div class="rest-card ${active ? "selected" : ""}" onclick="selectRest(${r.id})">
+              <div>
+                <div class="rest-top">
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <div class="rest-emoji">${r.e || "🍽️"}</div>
+                    <div>
+                      <div style="font-weight:800;font-size:1.03rem">${r.n}</div>
+                      <div style="font-size:0.8rem;color:var(--muted)">${r.zone || "قوص"} • تحضير ~${r.prep} د</div>
+                    </div>
+                  </div>
+                  <span class="badge ${isOpen ? "badge-open" : "badge-closed"}">${isOpen ? "مفتوح" : "مغلق"}</span>
+                </div>
+                <div class="rest-meta" style="margin-top:10px">
+                  <span>🕒 ${r.hours || "يومياً"}</span>
+                  <span>📍 ${r.d} كم</span>
+                </div>
+              </div>
+              <button type="button" class="btn ${active ? "btn-primary" : "btn-ghost"} btn-sm">
+                ${active ? "القائمة معروضة" : "عرض المنيو"}
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const currentRest = STATE.rests.find((r) => r.id === selectedRestId) || filteredRests[0] || STATE.rests[0];
+      const menuGrid = document.getElementById("menuGrid");
+      if (!currentRest) {
+        document.getElementById("menuTitle").textContent = "قائمة الأصناف";
+        menuGrid.innerHTML = `<div style="color:var(--muted)">أضف مطعماً من لوحة الإدارة لبدء عرض المنيو.</div>`;
+        return;
+      }
+
+      selectedRestId = currentRest.id;
+      document.getElementById("activeRestLabel").textContent = `المطعم المختار: ${currentRest.n}`;
+      document.getElementById("menuTitle").textContent = `منيو ${currentRest.n}`;
+      document.getElementById("menuMeta").textContent = currentRest.open === false ? "المطعم مغلق حالياً" : `مواعيد العمل: ${currentRest.hours || "يومياً"}`;
+
+      const items = (currentRest.items || [])
+        .map((it, idx) => ({ it, idx }))
+        .filter(({ it }) => {
+          const catOk = selectedCat === "all" || (it.type || "x") === selectedCat;
+          const qOk = !q || it.name.toLowerCase().includes(q) || currentRest.n.toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+      if (!items.length) {
+        menuGrid.innerHTML = `<div style="color:var(--muted)">لا توجد أصناف مطابقة في هذا القسم.</div>`;
+        return;
+      }
+
+      menuGrid.innerHTML = items.map(({ it, idx }) => {
+        const sizes = Array.isArray(it.sizes) && it.sizes.length ? it.sizes : [{ label: "عادي", price: it.price || 0 }];
+        const minPrice = Math.min(...sizes.map((s) => Number(s.price) || 0));
+        return `
+          <div class="dish-card">
+            <div>
+              <div class="dish-name">${it.name}</div>
+              <div class="dish-sub">${CAT_LABELS[it.type] || "صنف"} • ${sizes.length > 1 ? `${sizes.length} أحجام متاحة` : sizes[0].label}</div>
+            </div>
+            <div class="dish-foot">
+              <span class="price-tag">${sizes.length > 1 ? `يبدأ من ${minPrice} ج.م` : `${minPrice} ج.م`}</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openSizePicker(${currentRest.id}, ${idx})">
+                + أضف
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openSizePicker(restId, itemIdx) {
+      const r = STATE.rests.find((x) => x.id === restId);
+      const dish = r && r.items && r.items[itemIdx];
+      if (!r || !dish) return;
+      const sizes = Array.isArray(dish.sizes) && dish.sizes.length ? dish.sizes : [{ label: "عادي", price: dish.price || 0 }];
+
+      pendingDish = { restId: r.id, restName: r.n, itemIndex: itemIdx, name: dish.name, sizes };
+      pendingSizeIdx = 0;
+      pendingQty = 1;
+
+      document.getElementById("sizeDishTitle").textContent = `${dish.name} — ${r.n}`;
+      document.getElementById("modalQty").textContent = pendingQty;
+
+      document.getElementById("sizeOptions").innerHTML = sizes.map((s, i) => `
+        <div class="size-option ${i === 0 ? "active" : ""}" onclick="pickSize(${i})">
+          <span>${s.label}</span>
+          <strong style="color:var(--accent)">${s.price} ج.م</strong>
+        </div>
+      `).join("");
+
+      updateModalPrice();
+      openModal("sizeModal");
+    }
+
+    function pickSize(idx) {
+      pendingSizeIdx = idx;
+      document.querySelectorAll("#sizeOptions .size-option").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      updateModalPrice();
+    }
+
+    function changeModalQty(delta) {
+      pendingQty = Math.min(50, Math.max(1, pendingQty + delta));
+      document.getElementById("modalQty").textContent = pendingQty;
+      updateModalPrice();
+    }
+
+    function updateModalPrice() {
+      if (!pendingDish) return;
+      const sz = pendingDish.sizes[pendingSizeIdx] || pendingDish.sizes[0];
+      document.getElementById("modalPricePreview").textContent = (Number(sz.price) || 0) * pendingQty;
+    }
+
+    function confirmAddSize() {
+      if (!pendingDish) return;
+      if (cart.length && cart[0].restId !== pendingDish.restId) {
+        toast("السلة تحتوي على طلبات من مطعم آخر؛ تم استبدالها بالمطعم الجديد");
+        cart = [];
+      }
+      const sz = pendingDish.sizes[pendingSizeIdx] || pendingDish.sizes[0];
+      const existing = cart.find((c) => c.restId === pendingDish.restId && c.itemIndex === pendingDish.itemIndex && c.sizeIndex === pendingSizeIdx);
+      if (existing) {
+        existing.q = Math.min(50, existing.q + pendingQty);
+      } else {
+        cart.push({
+          restId: pendingDish.restId,
+          restName: pendingDish.restName,
+          itemIndex: pendingDish.itemIndex,
+          sizeIndex: pendingSizeIdx,
+          name: pendingDish.name,
+          sizeLabel: sz.label,
+          price: Number(sz.price) || 0,
+          q: pendingQty
+        });
+      }
+      closeModal("sizeModal");
+      renderCart();
+      toast("تمت الإضافة إلى السلة");
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.getElementById("modeDelivery").classList.toggle("active", mode === "delivery");
+      document.getElementById("modePickup").classList.toggle("active", mode === "pickup");
+      renderCart();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (!code) {
+        appliedPromo = "";
+        msg.textContent = "";
+        renderCart();
+        return;
+      }
+      if (STATE.promos && STATE.promos[code]) {
+        appliedPromo = code;
+        msg.style.color = "var(--green)";
+        msg.textContent = `تم تطبيق كود ${code} بخصم ${STATE.promos[code]}%`;
+        toast(`تم تفعيل خصم ${STATE.promos[code]}%`);
+      } else {
+        appliedPromo = "";
+        msg.style.color = "var(--red)";
+        msg.textContent = "كود الخصم غير صحيح";
+      }
+      renderCart();
+    }
+
+    function calcTotals() {
+      const sub = cart.reduce((acc, it) => acc + it.price * it.q, 0);
+      const pct = appliedPromo && STATE.promos && STATE.promos[appliedPromo] ? Number(STATE.promos[appliedPromo]) : 0;
+      const discount = Math.round((sub * pct) / 100);
+      const r = cart.length ? STATE.rests.find((x) => x.id === cart[0].restId) : null;
+      const c = STATE.cfg;
+
+      let fee = 0;
+      let etaText = "—";
+      if (cart.length && r) {
+        if (orderMode === "pickup") {
+          fee = 0;
+          etaText = `حوالي ${r.prep} دقيقة`;
+        } else {
+          const raw = Math.max(c.min, Math.round(c.base + (Number(r.d) || 0) * c.perKm));
+          fee = c.free && sub >= c.free ? 0 : raw;
+          const eta = (Number(r.prep) || 15) + Math.round((Number(r.d) || 0) * (c.minPerKm || 3));
+          etaText = `${eta} - ${eta + 10} دقيقة`;
+        }
+      }
+
+      const total = Math.max(0, sub - discount + fee);
+      return { sub, discount, fee, etaText, total };
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((s, x) => s + x.q, 0);
+      const t = calcTotals();
+      document.getElementById("cartCount").textContent = totalCount;
+      document.getElementById("cartTotalHdr").textContent = t.total;
+
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<div style="text-align:center;color:var(--muted);padding:24px 8px">سلتك فاضية.. اختار وجبتك من المنيو 😋</div>`;
+      } else {
+        wrap.innerHTML = cart.map((it, idx) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem">${it.name} <span style="color:var(--muted);font-size:0.8rem">(${it.sizeLabel})</span></div>
+              <div style="font-size:0.8rem;color:var(--accent)">${it.price * it.q} ج.م</div>
+            </div>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+              <span style="min-width:20px;text-align:center;font-weight:700">${it.q}</span>
+              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("sumSub").textContent = `${t.sub} ج.م`;
+      document.getElementById("sumDisc").textContent = `${t.discount} ج.م`;
+      document.getElementById("sumFee").textContent = `${t.fee} ج.م`;
+      document.getElementById("sumEta").textContent = t.etaText;
+      document.getElementById("sumTotal").textContent = `${t.total} ج.م`;
+    }
+
+    function changeCartQty(idx, delta) {
+      const next = cart[idx].q + delta;
+      if (next <= 0) cart.splice(idx, 1);
+      else cart[idx].q = Math.min(50, next);
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedPromo = "";
+      document.getElementById("promoInput").value = "";
+      document.getElementById("promoMsg").textContent = "";
+      renderCart();
+    }
+
+    function buildWhatsAppText(orderObj) {
+      const lines = [
+        `🍽️ *طلب جديد - أكل قوص (${STATE.area})*`,
+        `🏪 المطعم: *${orderObj.rest}*`,
+        `📦 النوع: ${orderObj.mode === "pickup" ? "استلام من المطعم" : "توصيل منزلي"}`,
+        `👤 الاسم: ${orderObj.cust.name}`,
+        `📞 الموبايل: ${orderObj.cust.phone}`,
+        `📍 العنوان: ${orderObj.cust.addr}`,
+        `---`,
+        `*الأصناف:*`,
+        ...orderObj.items.map((x) => `• ${x.n} (${x.size}) × ${x.q} = ${x.p * x.q} ج.م`),
+        `---`,
+        `المجموع: ${orderObj.sub} ج.م`,
+        orderObj.discount ? `الخصم (${orderObj.promo || ""}): -${orderObj.discount} ج.م` : null,
+        `التوصيل: ${orderObj.fee} ج.م`,
+        `*الإجمالي النهائي: ${orderObj.total} ج.م*`,
+        `🔑 كود التتبع: ${orderObj.code}`
+      ].filter(Boolean);
+      return encodeURIComponent(lines.join("\n"));
+    }
+
+    async function submitOrder(sendWhatsApp) {
+      if (!cart.length) {
+        toast("السلة فاضية");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const addr = document.getElementById("custAddr").value.trim();
+
+      if (!name || !phone || (orderMode === "delivery" && !addr)) {
+        toast("اكتب الاسم والموبايل والعنوان");
+        return;
+      }
+
+      const payload = {
+        rest: cart[0].restId,
+        mode: orderMode,
+        promo: appliedPromo,
+        cust: { name, phone, addr },
+        items: cart.map((c) => ({ itemIndex: c.itemIndex, sizeIndex: c.sizeIndex, q: c.q }))
+      };
+
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          toast(data.error || "تعذر إرسال الطلب");
+          return;
+        }
+
+        const waNumber = (STATE.whatsapp || "").replace(/\D/g, "");
+        const waUrl = waNumber ? `https://wa.me/${waNumber}?text=${buildWhatsAppText(data)}` : "";
+
+        document.getElementById("lastOrderBox").innerHTML = `
+          <div class="order-box">
+            <div style="font-weight:800;color:var(--green)">تم تسجيل طلبك رقم #${data.id}</div>
+            <div style="font-size:0.85rem">كود التتبع: <strong>${data.code}</strong></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="quickTrack('${data.code}')">تتبع الآن</button>
+              ${waUrl ? `<a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="${waUrl}">فتح واتساب</a>` : ""}
+            </div>
+          </div>
+        `;
+
+        clearCart();
+        toast("تم تسجيل الطلب بنجاح");
+        if (sendWhatsApp && waUrl) {
+          window.open(waUrl, "_blank", "noopener");
+        }
+      } catch (e) {
+        toast("حدث خطأ أثناء الاتصال بالسيرفر");
+      }
+    }
+
+    function openTrackModal() {
+      document.getElementById("trackResult").innerHTML = "";
+      openModal("trackModal");
+    }
+
+    function quickTrack(code) {
+      document.getElementById("trackCodeInput").value = code;
+      openModal("trackModal");
+      trackOrder();
+    }
+
+    async function trackOrder() {
+      const code = document.getElementById("trackCodeInput").value.trim();
+      if (!code) return;
+      const box = document.getElementById("trackResult");
+      box.innerHTML = `<div style="color:var(--muted)">جاري البحث...</div>`;
+      try {
+        const res = await fetch(`/api/track/${encodeURIComponent(code)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<div style="color:var(--red)">${data.error || "الطلب غير موجود"}</div>`;
+          return;
+        }
+        box.innerHTML = `
+          <div class="order-box">
+            <div><strong>المطعم:</strong> ${data.rest}</div>
+            <div><strong>الحالة:</strong> <span style="color:var(--accent);font-weight:700">${STATUS_LABELS[data.status] || data.status}</span></div>
+            <div><strong>النوع:</strong> ${data.mode === "pickup" ? "استلام من المطعم" : "توصيل منزلي"}</div>
+            <div><strong>السائق:</strong> ${data.driver || "لم يُعيّن بعد"}</div>
+            <div><strong>الإجمالي:</strong> ${data.total} ج.م</div>
+            ${data.photo ? `<img src="${data.photo}" alt="صورة التسليم" style="max-width:100%;border-radius:10px;margin-top:6px" />` : ""}
+          </div>
+        `;
+      } catch (e) {
+        box.innerHTML = `<div style="color:var(--red)">تعذر جلب بيانات الطلب</div>`;
+      }
+    }
+
+    function openStaffModal(roleType) {
+      const isAdmin = roleType === "admin";
+      document.getElementById("staffModalTitle").textContent = isAdmin ? "⚙️ لوحة إدارة المنصة" : "🛵 لوحة السائقين";
+      document.getElementById("staffBody").innerHTML = `
+        <div style="display:grid;gap:10px">
+          <label style="font-size:0.88rem;font-weight:700">أدخل الرقم السري (${isAdmin ? "ADMIN_PIN" : "DRIVER_PIN"})</label>
+          <input type="password" id="staffPinInput" placeholder="الرقم السري..." />
+          <button type="button" class="btn btn-primary" onclick="loginStaff('${roleType}')">دخول</button>
+        </div>
+        <div id="staffWorkspace"></div>
+      `;
+      openModal("staffModal");
+    }
+
+    async function loginStaff(roleType) {
+      const pin = document.getElementById("staffPinInput").value.trim();
+      if (!pin) return toast("اكتب الرقم السري");
+
+      const res = await fetch("/api/orders", { headers: { "x-pin": pin } });
+      const orders = await res.json();
+      if (!res.ok) {
+        return toast(orders.error || "الرقم السري غلط");
+      }
+
+      if (roleType === "driver") {
+        renderDriverBoard(pin, orders);
+      } else {
+        renderAdminBoard(pin, orders);
+      }
+    }
+
+    function renderDriverBoard(pin, orders) {
+      const ws = document.getElementById("staffWorkspace");
+      const driverOptions = (STATE.drivers || []).map((d) => `<option value="${d}">${d}</option>`).join("");
+      ws.innerHTML = `
+        <hr style="border-color:var(--border);margin:14px 0" />
+        <div style="margin-bottom:10px">
+          <label style="font-size:0.85rem;font-weight:700">اختر اسم السائق</label>
+          <select id="driverSelect">${driverOptions}</select>
+        </div>
+        <div style="display:grid;gap:10px">
+          ${orders.slice().reverse().map((o) => `
+            <div class="order-box">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <strong>طلب #${o.id} — ${o.rest}</strong>
+                <span class="badge ${o.status === "done" ? "badge-open" : "badge-closed"}">${STATUS_LABELS[o.status] || o.status}</span>
+              </div>
+              <div style="font-size:0.85rem;color:var(--muted)">العميل: ${o.cust?.name || ""} (${o.cust?.phone || ""}) — ${o.cust?.addr || ""}</div>
+              <div style="font-size:0.85rem">الإجمالي: <strong>${o.total} ج.م</strong> • السائق: ${o.driver || "—"}</div>
+              ${o.status === "new" ? `
+                <button type="button" class="btn btn-primary btn-sm" onclick="takeOrder('${pin}', ${o.id})">استلام الطلب</button>
+              ` : ""}
+              ${o.status === "taken" ? `
+                <input type="file" accept="image/jpeg" id="photo_${o.id}" />
+                <button type="button" class="btn btn-whatsapp btn-sm" onclick="deliverOrder('${pin}', ${o.id})">إتمام التسليم بصورة</button>
+              ` : ""}
+            </div>
+          `).join("") || `<div style="color:var(--muted)">لا توجد طلبات حالياً.</div>`}
+        </div>
+      `;
+    }
+
+    async function takeOrder(pin, id) {
+      const driver = document.getElementById("driverSelect").value;
+      const res = await fetch(`/api/orders/${id}/take`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-pin": pin },
+        body: JSON.stringify({ driver })
+      });
+      const data = await res.json();
+      if (!res.ok) return toast(data.error || "تعذر استلام الطلب");
+      toast("تم استلام الطلب");
+      loginStaff("driver");
+    }
+
+    function deliverOrder(pin, id) {
+      const fileInput = document.getElementById(`photo_${id}`);
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return toast("اختر صورة التسليم أولاً");
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await fetch(`/api/orders/${id}/deliver`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-pin": pin },
+          body: JSON.stringify({ photo: reader.result })
+        });
+        const data = await res.json();
+        if (!res.ok) return toast(data.error || "تعذر إتمام التسليم");
+        toast("تم تسجيل التسليم بنجاح");
+        loginStaff("driver");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminBoard(pin, orders) {
+      const ws = document.getElementById("staffWorkspace");
+      ws.innerHTML = `
+        <hr style="border-color:var(--border);margin:14px 0" />
+        <div style="display:grid;gap:12px">
+          <div class="order-box">
+            <strong>إعدادات المنصة والواتساب</strong>
+            <input id="admArea" value="${STATE.area || ""}" placeholder="المنطقة (مثال: مركز قوص - محافظة قنا)" />
+            <input id="admWa" value="${STATE.whatsapp || ""}" placeholder="رقم واتساب الإدارة (مثال: 2010xxxxxxxx)" />
+            <input id="admDrivers" value="${(STATE.drivers || []).join("، ")}" placeholder="أسماء السائقين مفصولة بفاصلة" />
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <div><label style="font-size:0.75rem">أساسي التوصيل</label><input type="number" id="cfgBase" value="${STATE.cfg.base}" /></div>
+              <div><label style="font-size:0.75rem">سعر الكيلو</label><input type="number" id="cfgPerKm" value="${STATE.cfg.perKm}" /></div>
+              <div><label style="font-size:0.75rem">مجاني من</label><input type="number" id="cfgFree" value="${STATE.cfg.free}" /></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveAdminSettings('${pin}')">حفظ الإعدادات</button>
+          </div>
+
+          <div class="order-box">
+            <strong>المطاعم المسجلة (${STATE.rests.length})</strong>
+            ${STATE.rests.map((r, i) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)">
+                <span>${r.e || "🍽️"} <strong>${r.n}</strong> (${r.open === false ? "مغلق" : "مفتوح"})</span>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="toggleRestOpen('${pin}', ${i})">
+                  ${r.open === false ? "فتح المطعم" : "إغلاق المطعم"}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="order-box">
+            <strong>آخر الطلبات (${orders.length})</strong>
+            ${orders.slice().reverse().slice(0, 10).map((o) => `
+              <div style="font-size:0.85rem;padding:4px 0;border-bottom:1px solid var(--border)">
+                #${o.id} • ${o.rest} • ${o.cust?.name || ""} • <strong>${o.total} ج.م</strong> • ${STATUS_LABELS[o.status] || o.status}
+              </div>
+            `).join("") || `<div style="color:var(--muted)">لا توجد طلبات بعد.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveAdminSettings(pin) {
+      const area = document.getElementById("admArea").value.trim();
+      const whatsapp = document.getElementById("admWa").value.trim();
+      const drivers = document.getElementById("admDrivers").value.split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+      const cfg = {
+        ...STATE.cfg,
+        base: Number(document.getElementById("cfgBase").value) || 0,
+        perKm: Number(document.getElementById("cfgPerKm").value) || 0,
+        free: Number(document.getElementById("cfgFree").value) || 0
+      };
+
+      const res = await fetch("/api/admin", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-pin": pin },
+        body: JSON.stringify({ area, whatsapp, drivers, cfg, rests: STATE.rests })
+      });
+      const data = await res.json();
+      if (!res.ok) return toast(data.error || "فشل الحفظ");
+      toast("تم حفظ الإعدادات");
+      await loadData();
+    }
+
+    async function toggleRestOpen(pin, idx) {
+      const updated = STATE.rests.map((r, i) => i === idx ? { ...r, open: r.open === false ? true : false } : r);
+      const res = await fetch("/api/admin", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-pin": pin },
+        body: JSON.stringify({ rests: updated })
+      });
+      const data = await res.json();
+      if (!res.ok) return toast(data.error || "فشل التحديث");
+      toast("تم تحديث حالة المطعم");
+      await loadData();
+      loginStaff("admin");
+    }
+
+    loadData();
+    renderCart();
+  </script>
+</body>
+</html>
